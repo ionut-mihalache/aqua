@@ -55,7 +55,7 @@ $ cmake --build build -j$(nproc)
 ```
 $ rm -rf build
 $ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-$ cmake --build build -j<proc-number>
+$ cmake --build build
 ```
 
 #### Development ####
@@ -63,7 +63,7 @@ $ cmake --build build -j<proc-number>
 ```
 $ rm -rf build
 $ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
-$ cmake --build build -j<proc-number>
+$ cmake --build build
 ```
 
 
