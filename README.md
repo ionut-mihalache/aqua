@@ -72,7 +72,7 @@ $ cmake --build build
 ### Linux ###
 
 ```
-$ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<absolute-path-to-build-lib-directory-after-cmake-build> # for dynamic library
+$ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(pwd)/build/lib/shared # for dynamic library
 ```
 
 ### Windows ###
