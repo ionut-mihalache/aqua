@@ -4,7 +4,7 @@
 
 ## Introduction ##
 
-AQUA is designed for local IPC using shared memory; the design is created and aims for interoperability. It is using a custom protocl DSP (Driver Service Protocol). 
+AQUA is designed for local IPC using shared memory; the design is created and aims for interoperability. It uses a custom protocol DSP (Driver Service Protocol).
 
 ## Building ##
 
@@ -72,4 +72,4 @@ $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<absolute-path-to-build-lib-directory-
 
 ### Windows ###
 
-__NOTE__: Copy the library from _<absolute-path-to-build-lib-directory-after-cmake-build>_ to proper directory or link it properly when creatin the client.
+__NOTE__: Copy the library from _<absolute-path-to-build-lib-directory-after-cmake-build>_ to proper directory or link it properly when creating the client.
