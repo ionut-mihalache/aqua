@@ -12,14 +12,19 @@ AQUA is designed for local IPC using shared memory; the design is created and ai
 
 ```
 aqua
-|--- core
-|--- include
-|--- platform
-     |--- include
-     |--- linux
-     |--- windows
-     |--- ...
-|--- utils
+├── core/
+│   ├── client/
+│   └── service/
+├── include/
+├── platform/
+│   ├── include/
+│   ├── linux/
+│   └── windows/
+├── utils/
+├── initializer/
+├── containers/
+├── test/
+└── doc/
 ```
 
 __NOTE__: All the commands below should be used in the root directory.
@@ -31,7 +36,7 @@ __NOTE__: All the commands below should be used in the root directory.
 ```
 $ rm -rf build
 $ cmake -B build -DCMAKE_BUILD_TYPE=Release
-$ cmake --build build -j<proc-number>
+$ cmake --build build -j$(nproc)
 ```
 
 #### Development ####
@@ -39,7 +44,7 @@ $ cmake --build build -j<proc-number>
 ```
 $ rm -rf build
 $ cmake -B build -DCMAKE_BUILD_TYPE=Debug
-$ cmake --build build -j<proc-number>
+$ cmake --build build -j$(nproc)
 ```
 
 ### Windows ###
