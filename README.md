@@ -33,7 +33,7 @@ __NOTE__: All the commands below should be used in the root directory.
 
 #### Production ####
 
-```
+```console
 $ rm -rf build
 $ cmake -B build -DCMAKE_BUILD_TYPE=Release
 $ cmake --build build -j$(nproc)
@@ -41,7 +41,7 @@ $ cmake --build build -j$(nproc)
 
 #### Development ####
 
-```
+```console
 $ rm -rf build
 $ cmake -B build -DCMAKE_BUILD_TYPE=Debug
 $ cmake --build build -j$(nproc)
@@ -52,7 +52,7 @@ $ cmake --build build -j$(nproc)
 
 #### Production ####
 
-```
+```console
 $ rm -rf build
 $ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 $ cmake --build build
@@ -60,7 +60,7 @@ $ cmake --build build
 
 #### Development ####
 
-```
+```console
 $ rm -rf build
 $ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 $ cmake --build build
@@ -71,7 +71,7 @@ $ cmake --build build
 
 ### Linux ###
 
-```
+```console
 $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(pwd)/build/lib/shared # for dynamic library
 ```
 
