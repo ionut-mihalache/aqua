@@ -32,6 +32,14 @@ aqua
 
 ## Development container (Linux, recommended)
 
+You need Docker with the Compose plugin. Check with:
+
+```bash
+docker compose version
+```
+
+If the above command fails, then you don't have the plugin.
+
 The repository includes containers with the full toolchain needed to build the library and run the examples and benchmarks (GCC, Clang, clangd, CMake, Java 21, PHP with ZeroMQ, Python):
 
 ```bash
