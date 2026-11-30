@@ -131,10 +131,10 @@ Please don't reformat unrelated code in the same pull request.
 |---------------------------------|-----------------------------------------------------|------------------------------|
 | Exported public API             | `aqua` prefix, camelCase, marked `AQUA_API_EXPORT`  | `aquaInstall`                |
 | Internal (non-static) functions | camelCase                                           | `initService`                |
-| `static` functions              | `sf_` prefix                                | `s_QPop`, `sf_GetServiceOff` |
-| `static` variables              | `s_` prefix                                         | `s_ClientInfo`               |
-| Function parameters             | `p_` prefix                                         | `p_Size`, `p_Q`              |
-| Struct members                  | `m_` prefix                                         | `m_Metadata`, `m_Size`       |
+| `static` functions              | `sf_` prefix, PascalCase                            | `s_QPop`, `sf_GetServiceOff` |
+| `static` variables              | `s_` prefix, PascalCase                             | `s_ClientInfo`               |
+| Function parameters             | `p_` prefix, PascalCase                             | `p_Size`, `p_Q`              |
+| Struct members                  | `m_` prefix, PascalCase                             | `m_Metadata`, `m_Size`       |
 
 ### General
 
