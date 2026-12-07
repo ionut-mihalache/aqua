@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #ifndef __AQUA_LINUX_UTILS_H_
 #define __AQUA_LINUX_UTILS_H_
 
