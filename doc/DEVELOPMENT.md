@@ -32,6 +32,14 @@ aqua
 
 ## Development container (Linux, recommended)
 
+You need Docker with the Compose plugin. Check with:
+
+```bash
+docker compose version
+```
+
+If the above command fails, then you don't have the plugin.
+
 The repository includes containers with the full toolchain needed to build the library and run the examples and benchmarks (GCC, Clang, clangd, CMake, Java 21, PHP with ZeroMQ, Python):
 
 ```bash
@@ -119,14 +127,14 @@ Please don't reformat unrelated code in the same pull request.
 
 ### Naming
 
-| Kind                            | Convention                                          | Example                      |
-|---------------------------------|-----------------------------------------------------|------------------------------|
-| Exported public API             | `aqua` prefix, camelCase, marked `AQUA_API_EXPORT`  | `aquaInstall`                |
-| Internal (non-static) functions | camelCase                                           | `initService`                |
-| `static` functions              | `sf_` prefix                                | `s_QPop`, `sf_GetServiceOff` |
-| `static` variables              | `s_` prefix                                         | `s_ClientInfo`               |
-| Function parameters             | `p_` prefix                                         | `p_Size`, `p_Q`              |
-| Struct members                  | `m_` prefix                                         | `m_Metadata`, `m_Size`       |
+| Kind                            | Convention                                          | Example                         |
+|---------------------------------|-----------------------------------------------------|---------------------------------|
+| Exported public API             | `aqua` prefix, camelCase, marked `AQUA_API_EXPORT`  | `aquaInstall`                   |
+| Internal (non-static) functions | camelCase                                           | `initService`                   |
+| `static` functions              | `sf_` prefix, PascalCase                            | `sf_Create`, `sf_GetServiceOff` |
+| `static` variables              | `s_` prefix, PascalCase                             | `s_ClientInfo`                  |
+| Function parameters             | `p_` prefix, PascalCase                             | `p_Size`, `p_Q`                 |
+| Struct members                  | `m_` prefix, PascalCase                             | `m_Metadata`, `m_Size`          |
 
 ### General
 
