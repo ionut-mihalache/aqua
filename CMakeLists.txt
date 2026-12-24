@@ -172,3 +172,10 @@ function(configure_aqua_target target)
 endfunction()
 
 configure_aqua_target(aqua_objects)
+
+option(AQUA_BUILD_TESTS "Build the AQUA test suite (run it with ctest)" OFF)
+
+if (AQUA_BUILD_TESTS)
+        enable_testing()
+        add_subdirectory(test)
+endif()
