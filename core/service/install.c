@@ -153,7 +153,7 @@ int32_t configureServiceConnectInformation(struct ServiceConnectInfo *p_ConnI,
     struct ConnectRequest *disconnectQ;
     createQ((void **)&disconnectQ,
             CONNECTQ_MAX_SIZE * sizeof(struct ConnectRequest),
-            AQUA_MEM_PROT_READ | AQUA_MEM_PROT_WRITE, connectQFd);
+            AQUA_MEM_PROT_READ | AQUA_MEM_PROT_WRITE, disconnectQFd);
 
     Memory.triggerPageFaults(disconnectQ,
                              CONNECTQ_MAX_SIZE * sizeof(struct ConnectRequest),

@@ -25,6 +25,7 @@ AQUA_API_EXPORT void aquaConnect(int32_t returnInfoHandle,
     struct ClientConnectRequestInformation *requestInfo =
         getClientConnRequestInfo(connReqInfoHandle);
 
+    connectInfo->m_ConnRequestHandle = connReqInfoHandle;
     connectInfo->m_SendConnectRequest(returnInfo, connectInfo, requestInfo);
 }
 
@@ -37,6 +38,9 @@ AQUA_API_EXPORT void aquaDisconnect(int32_t connectInfoHandle,
         &(returnInfo->m_ConnectResponseInformation);
 
     connectInfo->m_SendDisconnectRequest(connectInfo, requestResponseInfo);
+
+    aquaDestroyClientCallInfo(connectInfo->m_CallHandle);
+    aquaDestroyClientConnRequestInfo(connectInfo->m_ConnRequestHandle);
 
     aquaDestroyClientConnectInfo(connectInfoHandle);
     aquaDestroyClientReturnInfo(returnInfoHandle);
@@ -144,6 +148,8 @@ AQUA_API_EXPORT void aquaInitClientConnection(int32_t connectInfoHandle,
     }
 
     if (!connected) {
+        err = SharedMemoryObject.close(installShmFd);
+        DIE(err == AQUA_SHM_OBJ_CLOSE_FAILED, "Could not close installShmFd");
         ELOGF("Could not connect. Service is not installed or unavailable.\n");
         return;
     }
@@ -161,8 +167,13 @@ AQUA_API_EXPORT void aquaInitClientConnection(int32_t connectInfoHandle,
         sf_GetServiceOff(i));
     DIE(err == AQUA_MEM_MAP_FAILED, "Could not map service information");
 
+    err = SharedMemoryObject.close(installShmFd);
+    DIE(err == AQUA_SHM_OBJ_CLOSE_FAILED, "Could not close installShmFd");
+
     configureClientConnectInformation(connectInfo, installInfo);
     configureClientCallInformation(callInfo, installInfo);
+
+    connectInfo->m_CallHandle = callInfoHandle;
 }
 
 AQUA_API_EXPORT void
