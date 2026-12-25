@@ -43,6 +43,8 @@ struct ClientConnectInfo {
     struct DisconnectQueue m_DisconnectQ;
     struct ConnectionInformation *m_Connections;
     aqua_mutex_t *m_ConnectLock;
+    int32_t m_CallHandle;
+    int32_t m_ConnRequestHandle;
     int32_t (*m_SendConnectRequest)(struct ClientReturnInfo *,
                                     struct ClientConnectInfo *,
                                     struct ClientConnectRequestInformation *);
