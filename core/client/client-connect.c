@@ -334,7 +334,7 @@ s_ProcessConnectionRequest(uint32_t p_ConnId, struct ClientReturnInfo *p_RI,
 
     Memory.triggerPageFaults(returnQ, qSize, qProt);
 
-    err = SharedMemoryObject.close(requestResponseQFd);
+    err = SharedMemoryObject.close(returnQFd);
     DIE(err == AQUA_SHM_OBJ_CLOSE_FAILED, "Could not close returnQFd");
 
     p_ConnI->m_Connections[p_ConnId].m_RequestResponseQPushIdx = 0;
