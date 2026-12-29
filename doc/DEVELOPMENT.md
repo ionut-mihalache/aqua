@@ -75,7 +75,15 @@ The libraries are written to `build/lib/shared/` and `build/lib/static/`.
 
 ## Testing
 
-There is no automated unit-test suite yet. **Contributions that add one are very welcome.** Until then, verify your change by:
+An automated functional test suite runs with CTest (Linux only for now). See [test/README.md](../test/README.md) for how it works and how to add a test:
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Debug -DAQUA_BUILD_TESTS=ON
+cmake --build build -j$(nproc)
+ctest --test-dir build --output-on-failure
+```
+
+The suite is still small, so also verify your change by:
 
 1. **Building in both `Debug` and `Release`** without warnings.
 2. **Running an example** from `test/` that exercises the code you changed. For example, the C++ client:
@@ -90,7 +98,7 @@ There is no automated unit-test suite yet. **Contributions that add one are very
 3. **Checking for memory and concurrency errors** where relevant, with Valgrind or with `-fsanitize=address` / `-fsanitize=thread`.
 4. **Running the benchmarks** in `test/php/client/` if your change touches a hot path (queues, synchronisation, call/return), and including before/after numbers in your pull request.
 
-CI (GitHub Actions) builds the library on Linux and Windows for every pull request.
+CI (GitHub Actions) builds the library on Linux and Windows and runs the test suite on Linux for every pull request.
 
 ## Coding conventions
 
