@@ -56,6 +56,7 @@ AQUA_API_EXPORT void aquaClientSend(int32_t callInfoHandle, void *data,
     info.cInfo.m_Q = &(callInfo->m_Q);
     info.cInfo.m_Data = data;
     info.dataSize = size;
+    callInfo->m_Q.m_ConnId = callInfo->m_ConnectInfo->m_ConnId;
     // info.info = returnInfo;
     callInfo->m_CallFn(&info);
 }
@@ -174,6 +175,7 @@ AQUA_API_EXPORT void aquaInitClientConnection(int32_t connectInfoHandle,
     configureClientCallInformation(callInfo, installInfo);
 
     connectInfo->m_CallHandle = callInfoHandle;
+    callInfo->m_ConnectInfo = connectInfo;
 }
 
 AQUA_API_EXPORT void

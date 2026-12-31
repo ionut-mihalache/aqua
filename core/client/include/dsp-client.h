@@ -25,6 +25,7 @@ struct ClientCommunicationInfo {
 
 struct ClientCallInfo {
     struct DSPQueue m_Q;
+    struct ClientConnectInfo *m_ConnectInfo;
 
     int32_t (*m_CallFn)(struct ClientCommunicationInfo *);
 };
@@ -45,6 +46,7 @@ struct ClientConnectInfo {
     aqua_mutex_t *m_ConnectLock;
     int32_t m_CallHandle;
     int32_t m_ConnRequestHandle;
+    uint32_t m_ConnId;
     int32_t (*m_SendConnectRequest)(struct ClientReturnInfo *,
                                     struct ClientConnectInfo *,
                                     struct ClientConnectRequestInformation *);

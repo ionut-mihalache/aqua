@@ -396,6 +396,7 @@ s_SendConnectRequest(struct ClientReturnInfo *p_ReturnInfo,
             break;
         }
     }
+    p_ConnectInfo->m_ConnId = connId;
     Sync.mutexUnlock(p_ConnectInfo->m_ConnectLock);
 
     QPUSH(

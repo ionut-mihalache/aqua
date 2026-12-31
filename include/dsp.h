@@ -203,6 +203,7 @@ struct DSPQueue {
     void *m_Data;
     uint32_t m_MaxSize;
     enum QType m_Type;
+    uint32_t m_ConnId;
 };
 
 #endif // __DSP_H_

@@ -17,6 +17,7 @@ static int32_t s_SMBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct SMBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
@@ -27,6 +28,7 @@ static int32_t s_EMBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct EMBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
@@ -37,6 +39,7 @@ static int32_t s_QMBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct QMBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
@@ -47,6 +50,7 @@ static int32_t s_HMBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct HMBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
@@ -57,6 +61,7 @@ static int32_t s_MBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct MBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
@@ -67,6 +72,7 @@ static int32_t s_DMBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct DMBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
@@ -77,6 +83,7 @@ static int32_t s_HGBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct HGBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
@@ -87,6 +94,7 @@ static int32_t s_GBPushFn(struct DSPQueue *p_Q, void *p_D, uint32_t p_Size) {
     struct GBCall *qData = p_Q->m_Data;
 
     qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_Size = p_Size;
+    qData[*p_Q->m_Metadata.m_PushIdxPtr].m_Metadata.m_ConnId = p_Q->m_ConnId;
     memcpy(&qData[*p_Q->m_Metadata.m_PushIdxPtr].m_CallInfo, p_D, p_Size);
 
     return rc;
