@@ -10,3 +10,6 @@
 # )
 
 aqua_add_test(basic_test SOURCES basic_test.c TIMEOUT 10)
+
+# multiple clients connected at the same time
+aqua_add_test(multiple_clients SOURCES multiple_clients.c TIMEOUT 10)
